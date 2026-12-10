@@ -9,14 +9,9 @@ export default function SellerDetails({ compact = false }: { compact?: boolean }
 
   if (compact) {
     return (
-      <address className="seller-details footer-seller-card">
-        <strong>{sellerName}</strong>
-        <dl>
-          <dt>ОГРНИП</dt><dd>{ogrnip}</dd>
-          <dt>ИНН</dt><dd>{inn}</dd>
-          <dt>Почта</dt><dd>{emailLink}</dd>
-        </dl>
-      </address>
+      <span className="footer-seller-inline">
+        {sellerName} · ОГРНИП&nbsp;{ogrnip} · ИНН&nbsp;{inn}
+      </span>
     );
   }
 

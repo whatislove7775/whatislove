@@ -333,28 +333,20 @@ pre {
   color: inherit;
 }
 
-.footer-seller-card {
-  box-sizing: border-box;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 16px;
-  padding: 12px 16px;
-  border: 1px solid #ccc;
-  font-size: 13px;
-  line-height: 1.45;
+.footer-seller-inline {
+  text-transform: none;
 }
-.footer-seller-card dl {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px 12px;
-  margin: 6px 0 0;
-}
-.footer-seller-card dt {
-  color: #555;
-}
-.footer-seller-card dd {
+
+.info-grid > .seller-details {
   margin: 0;
-  font-variant-numeric: tabular-nums;
+  max-width: 450px;
+  text-align: inherit;
+}
+
+@media (max-width: 1024px) {
+  .info-grid > .seller-details {
+    justify-self: center;
+  }
 }
 
 /* Image skeleton shimmer */
