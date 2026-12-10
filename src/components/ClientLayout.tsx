@@ -355,7 +355,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
               </div>
               <div className="footer-disclaimer">
                 ДАННАЯ ДИЗАЙН-СТУДИЯ НИЧЕГО НЕ&nbsp;НАВЯЗЫВАЕТ И&nbsp;НЕ&nbsp;ПРОПАГАНДИРУЕТ. ВЕСЬ КОНТЕНТ ЯВЛЯЕТСЯ ВЫДУМКОЙ АВТОРОВ И&nbsp;НЕ&nbsp;ИМЕЕТ СМЫСЛА. ЛЮБЫЕ СОВПАДЕНИЯ СЛУЧАЙНЫ. ВСЕ ФАЙЛЫ COOKIES ИСПОЛЬЗУЮТСЯ ДЛЯ&nbsp;УЛУЧШЕНИЯ СЕРВИСА &lt;333*
-                <SellerDetails />
+                <SellerDetails compact />
               </div>
             </div>
           </footer>

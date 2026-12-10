@@ -333,6 +333,30 @@ pre {
   color: inherit;
 }
 
+.footer-seller-card {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.footer-seller-card dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 6px 0 0;
+}
+.footer-seller-card dt {
+  color: #555;
+}
+.footer-seller-card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Image skeleton shimmer */
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
