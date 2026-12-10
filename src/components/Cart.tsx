@@ -32,27 +32,18 @@ export default function Cart() {
       ) : (
         <>
           {items.map((item: any, i: number) => (
-            <div key={`${item.id}-${item.size}-${i}`} style={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'flex-start', 
-              marginBottom: '8px', 
-              fontWeight: 500, 
-              lineHeight: 1.2 
-            }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span>{item.name}</span>
-                  <span style={{ color: 'red' }}>[{item.size}]</span>
-                </div>
-                <span>x{item.quantity}</span>
-              </div>
-              <span 
-                onClick={() => removeItem(item.id, item.size)} 
-                style={{ cursor: 'pointer', fontWeight: 800 }}
+            <div key={`${item.id}-${item.size}-${i}`} className="cart-item">
+              <span className="cart-item-name">{item.name}</span>
+              <button
+                type="button"
+                aria-label={`Удалить ${item.name}, размер ${item.size}`}
+                onClick={() => removeItem(item.id, item.size)}
               >
                 [×]
-              </span>
+              </button>
+              <div className="cart-item-variant">
+                <span>[{item.size}]</span> x{item.quantity}
+              </div>
             </div>
           ))}
           <div style={{ marginTop: '20px' }}>

@@ -56,6 +56,44 @@ pre {
   .qr-desktop-only { display: none !important; }
 }
 
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.cart-item-name {
+  overflow-wrap: anywhere;
+}
+.cart-item button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cart-item-variant {
+  grid-column: 1 / -1;
+}
+.cart-item-variant span {
+  color: red;
+}
+
+.cart-sidebar-only {
+  left: 0;
+}
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .cart-sidebar-only {
+    left: auto;
+    right: 0;
+  }
+}
+
 /* Cart sidebar: only on true desktop (≥1025px) */
 @media (max-width: 1024px) {
   .cart-sidebar-only { display: none !important; }

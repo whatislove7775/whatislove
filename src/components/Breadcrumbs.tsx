@@ -98,7 +98,6 @@ export default function Breadcrumbs({ path, rightAddon }: any) {
           <div className="cart-sidebar-only" style={{
             position: 'absolute',
             top: 'calc(100% + 20px)',
-            left: 0,
             zIndex: 1000,
           }}>
             <Cart />
