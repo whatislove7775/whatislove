@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isSavedRing } from '@/lib/ring';
 import { randomUUID } from 'crypto';
 import { isRateLimited, getClientIp } from '@/lib/rateLimit';
 
@@ -13,6 +14,10 @@ export async function POST(req: Request) {
     // Honeypot: скрытое поле, которое реальный пользователь никогда не заполнит
     if (String(orderData?.website ?? '').trim()) {
       return NextResponse.json({ error: 'Ошибка создания платежа' }, { status: 400 });
+    }
+
+    if (orderData?.items?.some(isSavedRing)) {
+      return NextResponse.json({ error: 'Кольцо <3 продаётся на outlove-ring.com.' }, { status: 409 });
     }
 
     const shopId = process.env.YOOKASSA_SHOP_ID;

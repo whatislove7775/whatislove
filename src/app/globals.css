@@ -322,6 +322,17 @@ pre {
   text-transform: uppercase;
 }
 
+.seller-details {
+  margin-top: 12px;
+  font-style: normal;
+  text-align: left;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.seller-details a {
+  color: inherit;
+}
+
 /* Image skeleton shimmer */
 @keyframes shimmer {
   0%   { background-position: -200% 0; }

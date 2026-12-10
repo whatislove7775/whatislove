@@ -1,4 +1,6 @@
 'use client';
+import RingBuyLink from './RingBuyLink';
+import { RING_SLUG } from '@/lib/ring';
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
 
@@ -35,6 +37,8 @@ export default function ProductAddToCart({ product }: { product: any }) {
       imageUrl: product.image_url || undefined,
     });
   };
+
+  if (product.slug === RING_SLUG) return <RingBuyLink />;
 
   // В режиме предзаказа ведём на отдельную страницу предзаказа
   if (isPreorder) {

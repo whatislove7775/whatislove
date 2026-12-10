@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect, useRef, useMemo } from 'react'; // useRef used for dropdown
+import RingBuyLink from '@/components/RingBuyLink';
+import { isSavedRing } from '@/lib/ring';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { useCartStore } from '@/store/cartStore';
 import Link from 'next/link';
@@ -48,7 +50,8 @@ function isValidPhone(phone: string): boolean {
 }
 
 export default function CheckoutPage() {
-  const { items, updateQuantity, updateItemSize, totalPrice, clearCart } = useCartStore();
+  const { items, removeItem, updateQuantity, updateItemSize, totalPrice, clearCart } = useCartStore();
+  const savedRings = items.filter(isSavedRing);
   const [address, setAddress] = useState('');
   const [deliveryService, setDeliveryService] = useState<DeliveryKey>('cdek');
   const [deliveryCost, setDeliveryCost] = useState(0);
@@ -168,7 +171,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (items.length === 0) return;
+    if (!consent || savedRings.length || items.length === 0) return;
     if (!emailValid || !phoneValid) {
       setTouched({ email: true, phone: true });
       return;
@@ -220,7 +223,17 @@ export default function CheckoutPage() {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', width: '100%', maxWidth: '450px', marginTop: '20px' }}>
-        {items.length === 0 ? (
+        {savedRings.length > 0 ? (
+          <div>
+            <p>Кольцо &lt;3 теперь можно заказать на outlove-ring.com.</p>
+            <RingBuyLink />
+            {items.length > savedRings.length && (
+              <p><button type="button" onClick={() => savedRings.forEach(item => removeItem(item.id, item.size))}>
+                Оформить остальные товары без кольца
+              </button></p>
+            )}
+          </div>
+        ) : items.length === 0 ? (
           <div style={{ textAlign: 'center', fontWeight: 700, marginTop: '50px' }}>корзина пуста...</div>
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
@@ -381,7 +394,7 @@ export default function CheckoutPage() {
                 />
                 <label htmlFor="consent" style={{ fontSize: '13px', cursor: 'pointer', lineHeight: 1.4, fontWeight: 500 }}>
                   я согласен на{' '}
-                  <Link href="/privacy" style={{ textDecoration: 'underline', color: 'inherit' }}>
+                  <Link href="/privacy#consent" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', color: 'inherit' }}>
                     обработку персональных данных
                   </Link>
                 </label>

@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
-import { notFound } from 'next/navigation';
+import { RING_SHOP_URL, RING_SLUG } from '@/lib/ring';
+import { notFound, redirect } from 'next/navigation';
 import PreorderPageClient from './PreorderPageClient';
 
 export const revalidate = 60;
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PreorderPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === RING_SLUG) redirect(RING_SHOP_URL);
   const { data: product } = await supabase
     .from('products')
     .select('id, name, slug, price, image_url, preorder_mode, product_variants(attribute_value, stock)')

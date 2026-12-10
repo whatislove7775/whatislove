@@ -1,4 +1,5 @@
 'use client';
+import SellerDetails from '@/components/SellerDetails';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export default function InfoPage() {
@@ -45,6 +46,19 @@ export default function InfoPage() {
               предоставите доказательства, мы пойдем вам<br/>
               навстречу
             </div>
+          </div>
+
+          <div className="info-grid">
+            <div style={{ fontWeight: 800, textAlign: 'right' }}>[КОЛЬЦО &lt;3]</div>
+            <div style={{ maxWidth: '450px' }}>
+              Выбрать размер и заказать кольцо можно на <a href="https://outlove-ring.com/">outlove-ring.com</a>.
+              Условия доставки и возврата кольца указаны <a href="https://outlove-ring.com/info">на сайте кольца</a>.
+            </div>
+          </div>
+
+          <div className="info-grid">
+            <div style={{ fontWeight: 800, textAlign: 'right' }}>[РЕКВИЗИТЫ ИП]</div>
+            <SellerDetails />
           </div>
 
           {/* Строка 3: Контакты */}

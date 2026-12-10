@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import RingBuyLink from './RingBuyLink';
+import { RING_SLUG } from '@/lib/ring';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { useCartStore } from '@/store/cartStore';
 import Image from 'next/image';
@@ -24,6 +26,7 @@ export default function ProductDetail({ product, bottomText, relatedProducts = [
   const cartItems = useCartStore((state: any) => state.items);
   const isInCart = cartItems.some((i: any) => i.id === product.id);
 
+  const isRing = product.slug === RING_SLUG;
   const currentStock = stock[selectedSize] ?? 0;
   const isAvailable = true;
   const isPreorder = !!product.preorder_mode;
@@ -155,49 +158,55 @@ export default function ProductDetail({ product, bottomText, relatedProducts = [
             ..........................................................................................................................................................................................
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'flex-end', width: '100%', marginBottom: '4px' }}>
-            <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8 }}>................................................................................</div>
-            <span style={{ margin: '0 10px', fontWeight: 800 }}>выбери размер ниже</span>
-            <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8 }}>................................................................................</div>
-          </div>
+          {!isRing && (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'flex-end', width: '100%', marginBottom: '4px' }}>
+                <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8 }}>................................................................................</div>
+                <span style={{ margin: '0 10px', fontWeight: 800 }}>выбери размер ниже</span>
+                <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8 }}>................................................................................</div>
+              </div>
 
-          <div style={{ width: '100%', overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8, marginBottom: '20px' }}>
-            ..........................................................................................................................................................................................
-          </div>
+              <div style={{ width: '100%', overflow: 'hidden', whiteSpace: 'nowrap', opacity: 0.8, marginBottom: '20px' }}>
+                ..........................................................................................................................................................................................
+              </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center', fontWeight: 800, alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
-            {sizes.map((size) => {
-              const isSelected = selectedSize === size;
-              return (
-                <span
-                  key={size}
-                  onClick={() => setSelectedSize(size)}
-                  style={{
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    margin: '0 8px',
-                  }}
-                >
-                  {isSelected ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#d32f2f', border: '1.5px solid #d32f2f', borderRadius: '50%', minWidth: '26px', height: '26px', padding: '0 4px' }}>
-                      {size}
+              <div style={{ display: 'flex', justifyContent: 'center', fontWeight: 800, alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
+                {sizes.map((size) => {
+                  const isSelected = selectedSize === size;
+                  return (
+                    <span
+                      key={size}
+                      onClick={() => setSelectedSize(size)}
+                      style={{
+                        cursor: 'pointer',
+                        userSelect: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        margin: '0 8px',
+                      }}
+                    >
+                      {isSelected ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#d32f2f', border: '1.5px solid #d32f2f', borderRadius: '50%', minWidth: '26px', height: '26px', padding: '0 4px' }}>
+                          {size}
+                        </span>
+                      ) : (
+                        `[ ${size} ]`
+                      )}
                     </span>
-                  ) : (
-                    `[ ${size} ]`
-                  )}
-                </span>
-              );
-            })}
-          </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: '40px' }}>
             <div style={{ fontWeight: 500, lineHeight: 1.4, fontSize: '14px', whiteSpace: 'pre-line' }}>
               {parseTextForLinks(bottomText)}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
-              {isPreorder ? (
+              {isRing ? (
+                <RingBuyLink />
+              ) : isPreorder ? (
                 /* Режим предзаказа — ведём на отдельную страницу */
                 <Link
                   href={`/products/${product.slug}/preorder`}
